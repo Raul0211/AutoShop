@@ -1,0 +1,143 @@
+﻿@model IEnumerable<AutoShop.Models.Cliente>
+@{
+    ViewData["Title"] = "Cliente";
+}
+
+<h1 class="text-center">Clientes</h1>
+<div class="row">
+    <div class="offset-9 col-3 mb-3">
+        <button class=" btn btn-secondary d-block mx-auto btn-lg" id="btnNuevo"><i class="fa fa-plus" aria-hidden="true"></i>Nuevo cliente</button>
+    </div>
+</div>
+<div class="row">
+    <h3 class="text-white"><strong>Lista de Clientes</strong></h3>
+</div>
+<div class="card-body">
+    <div class="table-responsive">
+        @if (Model.Count() > 0)
+        {
+            <table class="table table-bordered" id="tblUsuarios" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Email</th>
+                        <th>Telefono</th>
+                        <th>Direccion</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr id="row-@item.IdCliente">
+                            <td>@item.Nombre</td>
+                            <td>@item.Apellido</td>
+                            <td>@item.Email</td>
+                            <td>@item.Telefono</td>
+                            <td>@item.Direccion</td>
+
+                            <td>
+                                <a class="btn btn-warning" asp-action="Edit"><i class="fa fa-pencil" aria-hidden="true"></i> Editar</a>
+                                <a class="btn btn-secondary" asp-action="Details"><i class="fa fa-info-circle" aria-hidden="true"></i> Detalle</a>
+                                <a class="btn btn-danger"><i class="fa fa-eraser" aria-hidden="true"></i> Borrar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No hay registros</p>
+        }
+    </div>
+</div>
+
+<!--  Modal-->
+<div class="modal fade" id="modalData" tabindex="-1" role="dialog" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6>Detalle Cliente</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input type="hidden" value="0" id="txtId">
+
+                    <div class="row">
+                        <div class="col-sm-8">
+
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label for="txtNombre" class="form-label">Nombre</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm input-validar"
+                                           id="txtNombre"
+                                           name="Nombre">
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <label for="txtApellido" class="form-label">Apellido</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm input-validar"
+                                           id="txtApellido"
+                                           name="Apellido">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label for="txtEmail" class="form-label">Email</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm input-validar"
+                                           id="txtEmail"
+                                           name="Email">
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <label for="txtTelefono" class="form-label">Telefono</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm input-validar"
+                                           id="txtTelefono"
+                                           name="Telefono">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label for="txtDireccion" class="form-label">Direccion</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm input-validar"
+                                           id="txtDireccion"
+                                           name="Direccion">
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <label for="txtFoto" class="form-label">Foto</label>
+                                    <input type="file"
+                                           class="form-control"
+                                           id="txtFoto">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-sm" type="button" id="btnGuardar">Guardar</button>
+                <button class="btn btn-danger btn-sm" type="button" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- ============================================================
+    =SCRIPTS PARA ESTA PAGINA
+    ===============================================================-->
+
+    <script src="~/js/Cliente_Index.js"></script>
+}

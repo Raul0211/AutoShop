@@ -1,0 +1,60 @@
+﻿@model AutoShop.Models.Auto
+@{
+    ViewData["Title"] = "Editar automovil";
+}
+
+<h1 class="text-center">Automoviles</h1>
+
+<div class="row">
+    <div class="offset-12">
+        <div class="card border">
+            <div class="card-header bg-dark">
+                <h3 class="text-white"><strong>Editar Automovil</strong></h3>
+            </div>
+            <div class="card-body">
+                @* Si no sepone elatributo method="POST" el programa lo asume como si ya estuviera *@
+                <form asp-action="Edit">
+                    <!--ID del usuario como campo oculto-->
+                    <input type="hidden" asp-for="IdAuto" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="Marca" class="control-label"></label>
+                        <input asp-for="Marca" class="form-control" placeholder="Ingresa la marca" />
+                        <span asp-validation-for="Marca" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Modelo" class="control-label"></label>
+                        <input asp-for="Modelo" class="form-control" placeholder="Ingresa el modelo" />
+                        <span asp-validation-for="Modelo" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Anio" class="control-label"></label>
+                        <input asp-for="Anio" class="form-control" placeholder="Ingresa el año" />
+                        <span asp-validation-for="Anio" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="PrecioBase" class="control-label"></label>
+                        <input asp-for="PrecioBase" class="form-control" placeholder="Ingresa el precio" />
+                        <span asp-validation-for="PrecioBase" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Tipo" class="control-label"></label>
+                        <select asp-for="Tipo" asp-items="ViewBag.ListaTipos" class="form-select">
+                            <option value="0">-- Selecciona un tipo --</option>
+                        </select>
+                        <span asp-validation-for="Tipo" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Stock" class="control-label"></label>
+                        <input asp-for="Stock" class="form-control" placeholder="Ingresa el stock" />
+                        <span asp-validation-for="Stock" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mt-3">
+                        <button type="submit" class="btn btn-primary d-block mx-auto"><i class="fa fa-user" aria-hidden="true"></i> Editar Automovil</button>
+                    </div>
+                </form>
+                <a asp-controller="Home" asp-action="Index">Volver</a>
+            </div>
+        </div>
+    </div>
+</div>

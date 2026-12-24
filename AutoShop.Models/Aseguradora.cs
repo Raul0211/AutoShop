@@ -19,7 +19,8 @@ namespace AutoShop.Models
         [Column(TypeName = "varchar(20)")]
         public string? Telefono { get; set; }
 
-        // Relaciones inversas
+        // Esto es porque Aseguradora tiene una relación uno a muchos con Seguro, es decir, una aseguradora puede tener muchos seguros asociados.
+        // Asi mismo Aseguradora y Seguro tienen relacion
         public ICollection<Seguro> Seguros { get; set; } = new List<Seguro>();
     }
 }

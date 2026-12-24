@@ -24,6 +24,7 @@
                         <th>Email</th>
                         <th>Telefono</th>
                         <th>Direccion</th>
+                        <th>RFC</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
@@ -36,11 +37,12 @@
                             <td>@item.Email</td>
                             <td>@item.Telefono</td>
                             <td>@item.Direccion</td>
+                            <td>@item.RFC</td>
 
                             <td>
-                                <a class="btn btn-warning" asp-action="Edit"><i class="fa fa-pencil" aria-hidden="true"></i> Editar</a>
-                                <a class="btn btn-secondary" asp-action="Details"><i class="fa fa-info-circle" aria-hidden="true"></i> Detalle</a>
-                                <a class="btn btn-danger"><i class="fa fa-eraser" aria-hidden="true"></i> Borrar</a>
+                                <button type="button" class="btn btn-warning btn-editar" data-id="@item.IdCliente"><i class="fa fa-pencil" aria-hidden="true"></i> Editar</button>
+                                <a class="btn btn-secondary" asp-action="Details" asp-route-id="@item.IdCliente"><i class="fa fa-info-circle" aria-hidden="true"></i> Detalle</a>
+                                <button type="button" class="btn btn-danger btn-borrar" data-id="@item.IdCliente"><i class="fa fa-eraser" aria-hidden="true"></i> Borrar</button>
                             </td>
                         </tr>
                     }
@@ -64,6 +66,7 @@
             </div>
             <div class="modal-body">
                 <form>
+                    @Html.AntiForgeryToken()
                     <input type="hidden" value="0" id="txtId">
 
                     <div class="row">
@@ -115,6 +118,17 @@
                                 </div>
 
                                 <div class="col-sm-6 mb-3">
+                                    <label for="txtRFC" class="form-label">RFC</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm input-validar text-uppercase"
+                                           id="txtRFC"
+                                           name="RFC"
+                                           maxlength="13">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
                                     <label for="txtFoto" class="form-label">Foto</label>
                                     <input type="file"
                                            class="form-control"
@@ -128,7 +142,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-primary btn-sm" type="button" id="btnGuardar">Guardar</button>
-                <button class="btn btn-danger btn-sm" type="button" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-danger btn-sm" type="button" data-bs-dismiss="modal">Cancelar</button>
             </div>
         </div>
     </div>

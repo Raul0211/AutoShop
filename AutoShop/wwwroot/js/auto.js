@@ -1,13 +1,11 @@
 function Delete(IdAuto) {
-    console.log(IdAuto);
-
     Swal.fire({
-        title: 'øEst· seguro de borrar?',
+        title: '¬øEst√° seguro de borrar?',
         text: 'Este contenido no se puede recuperar',
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#DD6B55',
-        confirmButtonText: 'SÌ, borrar',
+        confirmButtonText: 'S√≠, borrar',
         cancelButtonText: 'Cancelar'
     }).then((result) => {
 
@@ -17,20 +15,16 @@ function Delete(IdAuto) {
                 url: `/Auto/Delete/${IdAuto}`,
                 success: function (data) {
                     if (data.success) {
-                        //document.getElementById(`row-${IdAuto}`).remove();
+                        // Quitar la fila de la tabla sin recargar la p√°gina
+                        $(`#row-${IdAuto}`).remove();
 
-                        Swal.fire(
-                            'Eliminado',
-                            'El registro fue eliminado correctamente',
-                            'success'
-                        );
+                        Swal.fire('Eliminado', data.message, 'success');
                     } else {
-                        Swal.fire(
-                            'Error',
-                            'No se pudo eliminar',
-                            'error'
-                        );
+                        Swal.fire('Error', data.message, 'error');
                     }
+                },
+                error: function () {
+                    Swal.fire('Error', 'No se pudo borrar el autom√≥vil', 'error');
                 }
             });
         }

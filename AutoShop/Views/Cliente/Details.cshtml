@@ -1,0 +1,27 @@
+@model AutoShop.Models.Cliente
+@{
+    ViewData["Title"] = "Detalle Cliente";
+}
+
+<h1 class="text-center">Cliente</h1>
+
+<div class="row">
+    <div class="offset-12">
+        <div class="card border">
+            <div class="card-header bg-dark">
+                <h3 class="text-white"><strong>Detalle Cliente</strong></h3>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Nombre:</strong> @Html.DisplayFor(m => m.Nombre)</li>
+                    <li class="list-group-item"><strong>Apellido:</strong> @Html.DisplayFor(m => m.Apellido)</li>
+                    <li class="list-group-item"><strong>Email:</strong> @Html.DisplayFor(m => m.Email)</li>
+                    <li class="list-group-item"><strong>Teléfono:</strong> @Html.DisplayFor(m => m.Telefono)</li>
+                    <li class="list-group-item"><strong>Dirección:</strong> @Html.DisplayFor(m => m.Direccion)</li>
+                    <li class="list-group-item"><strong>RFC:</strong> @Html.DisplayFor(m => m.RFC)</li>
+                </ul>
+                <a asp-action="Index" class="btn btn-secondary mt-3">Volver</a>
+            </div>
+        </div>
+    </div>
+</div>

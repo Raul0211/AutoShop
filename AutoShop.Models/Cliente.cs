@@ -35,7 +35,9 @@ namespace AutoShop.Models
         [Column(TypeName = "varchar(200)")]
         public string? Direccion { get; set; }
 
+        // 12 caracteres (persona moral) o 13 (persona física); solo validación de la app, no hay CHECK en BD
         [StringLength(13, ErrorMessage = "El RFC no puede exceder {1} caracteres")]
+        [RegularExpression(@"^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$", ErrorMessage = "El RFC no tiene un formato válido")]
         [Column(TypeName = "varchar(13)")]
         public string? RFC { get; set; }
 

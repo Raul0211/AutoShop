@@ -98,12 +98,12 @@ namespace AutoShop.Controllers
             var objFromDb = _contenedorTrabajo.Auto.Get(id);
             if (objFromDb == null)
             {
-                return Json(new { success = false, message = "Error borrando categoría" });
+                return Json(new { success = false, message = "El automóvil no existe" });
             }
 
             _contenedorTrabajo.Auto.Remove(objFromDb);
             _contenedorTrabajo.Save();
-            return Json(new { success = true, message = "Categoría Borrada Correctamente" });
+            return Json(new { success = true, message = "Automóvil borrado correctamente" });
         }
 
         /// <summary>
